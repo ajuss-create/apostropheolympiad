@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Apostrophe Olympiad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700;800&display=swap');
+        
+        :root {
+            --school-maroon: #800000;
+            --school-white: #ffffff;
+            --greek-primary: #0369a1; 
+            --roman-primary: #800000; 
+            --gold-accent: #fbbf24;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+            margin: 0;
+            padding: 0;
+        }
+        .font-header { font-family: 'Cinzel', serif; }
+        
+        /* Fixed Color Classes using explicit Hex Codes for GitHub Compatibility */
+        .bg-maroon-fixed { background-color: #800000 !important; }
+        .text-maroon-fixed { color: #800000 !important; }
+        .border-maroon-fixed { border-color: #800000 !important; }
+        
+        .card-glass { 
+            background: rgba(255, 255, 255, 0.98); 
+            backdrop-filter: blur(8px); 
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .shadow-premium { 
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.15); 
+        }
+
+        .fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Theme Overrides */
+        .theme-individual .accent-bg { background-color: #800000 !important; }
+        .theme-individual .accent-text { color: #800000 !important; }
+        .theme-individual .accent-border { border-color: #800000 !important; }
+        
+        .theme-greek .accent-bg { background-color: #0369a1 !important; }
+        .theme-greek .accent-text { color: #0369a1 !important; }
+        .theme-greek .accent-border { border-color: #0369a1 !important; }
+        
+        .theme-roman .accent-bg { background-color: #800000 !important; }
+        .theme-roman .accent-text { color: #800000 !important; }
+        .theme-roman .accent-border { border-color: #800000 !important; }
+
+        .btn-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .btn-hover:hover { transform: translateY(-2px) scale(1.01); filter: brightness(115%); }
+        .btn-hover:active { transform: translateY(0) scale(0.98); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #800000; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col transition-colors duration-700 theme-individual" id="body-tag">
+
+    <!-- Header Section -->
+    <header id="main-header" class="bg-maroon-fixed text-white p-4 shadow-2xl z-30 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto flex justify-between items-center relative z-10">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-xl">
+                    <span class="text-2xl">🏛️</span>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-header font-black tracking-tighter leading-none uppercase">The Apostrophe Olympiad</h1>
+                    <p id="header-user-info" class="text-[10px] font-bold uppercase tracking-[0.4em] mt-1 text-white/70 hidden"></p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button onclick="toggleSound()" id="sound-toggle" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-all border border-white/10 flex items-center gap-2">
+                    <span id="sound-icon-svg">🔇</span>
+                    <span id="sound-text" class="text-[10px] font-black uppercase tracking-widest hidden md:inline">Muted</span>
+                </button>
+                <div id="progress-container" class="hidden flex flex-col items-end gap-1">
+                    <span id="question-count-header" class="text-[10px] font-black uppercase tracking-widest text-white/90">Arena Progress</span>
+                    <div class="w-32 md:w-56 h-3 bg-black/40 rounded-full overflow-hidden border border-white/20 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-yellow-400 to-yellow-200 rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app" class="flex-grow flex items-center justify-center p-4 relative">
+        
+        <!-- START SCREEN -->
+        <div id="start-screen" class="max-w-4xl w-full card-glass rounded-[3rem] shadow-premium p-8 md:p-14 text-center fade-in border-b-[16px] border-maroon-fixed relative z-10 overflow-hidden">
+            <h2 class="text-4xl md:text-5xl font-header font-black text-slate-900 mb-2 uppercase tracking-tight">The Grammarian's Gauntlet</h2>
+            <p class="text-slate-500 mb-10 font-semibold italic text-xl">"Master the mark. Honor the school."</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10 text-left items-center">
+                <!-- User Entry -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">Identify Scholar</label>
+                        <input type="text" id="student-name-input" maxlength="20" placeholder="Enter Your Name" class="w-full px-8 py-5 rounded-2xl border-2 border-slate-100 focus:border-[#800000] focus:ring-8 focus:ring-red-100 outline-none text-2xl font-bold transition-all shadow-inner">
+                    </div>
+                    <div class="bg-white p-6 rounded-[2rem] shadow-sm border border-slate-100">
+                        <label class="block text-[11px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4">Choose Game Path</label>
+                        <div class="flex p-1.5 bg-slate-100 rounded-3xl">
+                            <button onclick="setPlayMode('individual')" id="mode-ind-btn" class="flex-1 py-4 px-6 rounded-2xl font-bold transition-all bg-white shadow-md text-[#800000]">SOLO QUEST</button>
+                            <button onclick="setPlayMode('team')" id="mode-team-btn" class="flex-1 py-4 px-6 rounded-2xl font-bold transition-all text-slate-400 hover:text-slate-600">FIELD DAY</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Start Action Areas -->
+                <div id="team-selection-area" class="hidden h-full flex flex-col justify-center gap-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <button onclick="startGame('greek')" class="btn-hover bg-sky-50 border-2 border-sky-100 p-8 rounded-[2.5rem] hover:border-sky-600 group text-center shadow-lg">
+                            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🏛️</div>
+                            <div class="font-header font-black text-sky-900 text-lg tracking-widest uppercase">Greeks</div>
+                        </button>
+                        <button onclick="startGame('roman')" class="btn-hover bg-rose-50 border-2 border-rose-100 p-8 rounded-[2.5rem] hover:border-[#800000] group text-center shadow-lg">
+                            <div class="text-5xl mb-4 group-hover:rotate-6 transition-transform">🛡️</div>
+                            <div class="font-header font-black text-rose-900 text-lg tracking-widest uppercase">Romans</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="individual-start-area" class="h-full flex flex-col justify-center">
+                    <button onclick="startGame('individual')" class="btn-hover w-full bg-maroon-fixed text-white font-black py-8 px-10 rounded-[2rem] shadow-2xl uppercase tracking-[0.3em] text-2xl flex items-center justify-center gap-4">
+                        <span>Begin Quest</span>
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="4" viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+            <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">A Seventh Grade Tradition</p>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="hidden max-w-3xl w-full bg-white rounded-[3rem] shadow-premium overflow-hidden fade-in border border-slate-100 relative z-10">
+            <div id="heron-banner" class="bg-slate-900 text-white p-6 flex items-center gap-6">
+                <div class="bg-white/10 p-3 rounded-2xl text-3xl">🪶</div>
+                <div class="text-base md:text-xl font-bold italic text-white/90" id="heron-message">"Observe the sentence closely, scholar."</div>
+            </div>
+            <div class="p-10 md:p-14">
+                <div id="category-tag" class="inline-block px-5 py-1.5 bg-slate-100 text-slate-500 text-[11px] font-black rounded-full mb-8 uppercase tracking-[0.3em]">Mastery Point</div>
+                <div id="question-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-12 leading-tight">...</div>
+                <div id="interaction-area" class="grid grid-cols-1 gap-5"></div>
+                
+                <div id="feedback-area" class="mt-10 hidden p-8 rounded-[2rem] border-2 flex items-start gap-5 fade-in shadow-xl bg-white"></div>
+                
+                <div class="mt-12 pt-10 border-t border-slate-100 flex justify-end">
+                    <button id="next-btn" onclick="handleNext()" disabled class="bg-slate-100 text-slate-300 font-black py-5 px-14 rounded-[2rem] cursor-not-allowed transition-all uppercase tracking-[0.2em] shadow-lg text-lg">Check Answer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="results-screen" class="hidden max-w-6xl w-full flex flex-col lg:flex-row gap-10 fade-in relative z-10">
+            <div class="flex-1 card-glass rounded-[4rem] shadow-premium p-12 border-b-[20px] accent-border text-center">
+                <div class="text-9xl mb-8">🏆</div>
+                <h2 class="text-4xl md:text-5xl font-header font-black text-slate-900 mb-4 uppercase tracking-tighter">Quest Complete</h2>
+                <p id="team-shoutout" class="font-bold text-lg uppercase tracking-[0.4em] accent-text mb-12">Honors Earned</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl">
+                        <div class="text-6xl md:text-7xl font-black accent-text" id="final-score">0/12</div>
+                        <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mt-4">Precision Score</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-[3rem] border border-slate-100 shadow-xl">
+                        <div class="text-6xl md:text-7xl font-black text-yellow-500" id="final-points">0</div>
+                        <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mt-4">Points Earned</p>
+                    </div>
+                </div>
+                <div id="breakdown-list" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 text-left"></div>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <button onclick="location.reload()" class="btn-hover flex-1 accent-bg text-white font-black py-6 px-10 rounded-3xl shadow-2xl uppercase text-lg">New Games</button>
+                    <button id="retry-missed-btn" onclick="retryMissed()" class="btn-hover flex-1 bg-white border-4 accent-border accent-text font-black py-6 px-10 rounded-3xl hidden uppercase text-lg">Refine Errors</button>
+                </div>
+            </div>
+
+            <!-- Standings Column -->
+            <div class="w-full lg:w-[26rem] flex flex-col gap-8">
+                <div id="sidebar-leaderboard" class="bg-slate-900 text-white rounded-[3rem] p-10 shadow-2xl border border-white/5 relative overflow-hidden">
+                    <h3 class="font-header text-2xl text-yellow-400 mb-8 uppercase flex items-center gap-4"><span class="text-3xl">🏛️</span> Standings</h3>
+                    <div class="space-y-10 relative z-10">
+                        <div>
+                            <div class="flex justify-between text-[12px] font-black uppercase mb-4 tracking-[0.2em]"><span class="text-sky-400">Greek Alliance</span><span id="greek-leader-score">1,245 pts</span></div>
+                            <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden p-1">
+                                <div id="leader-bar-greek" class="h-full bg-sky-500 rounded-full transition-all duration-1000" style="width: 52%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[12px] font-black uppercase mb-4 tracking-[0.2em]"><span class="text-rose-400">Roman Legion</span><span id="roman-leader-score">1,182 pts</span></div>
+                            <div class="w-full h-4 bg-white/10 rounded-full overflow-hidden p-1">
+                                <div id="leader-bar-roman" class="h-full bg-rose-700 rounded-full transition-all duration-1000" style="width: 48%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-grow bg-white rounded-[3rem] shadow-2xl border border-slate-100 flex flex-col max-h-[600px] overflow-hidden">
+                    <div class="p-8 border-b border-slate-50 bg-slate-50/50"><h3 class="font-black text-[12px] text-slate-400 uppercase tracking-[0.3em]">Battle History</h3></div>
+                    <div id="answer-review-list" class="flex-grow overflow-y-auto p-6 space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const MASTER_POOL = [
+            { category: "Singular Possessive", text: "I found a Chipwich wrapper on _____ (Mr. A.) floor after math class.", options: ["Mr. As", "Mr. A.'s", "Mr. As'"], correct: "Mr. A.'s", explanation: "One teacher owns the room. Use 's after the name." },
+            { category: "Contractions", text: "_____ (Who is) going to the Farmhouse for the science experiment?", options: ["Whos", "Who's", "Whose"], correct: "Who's", explanation: "Contraction for 'Who is'." },
+            { category: "Singular Possessive", text: "_____ (Mr. K.) science lab in Gresh is full of interesting fossils.", options: ["Mr. K.", "Mr. Ks", "Mr. K.'s"], correct: "Mr. K.'s", explanation: "Belonging to Mr. K. Add 's." },
+            { category: "Singular Possessive", text: "We followed _____ (Ms. J.) directions to find the Farmhouse.", options: ["Ms. J.", "Ms. Js", "Ms. J.'s"], correct: "Ms. J.'s", explanation: "One teacher's directions. Add 's." },
+            { category: "Singular Possessive", text: "_____ (Mr. O.) music rehearsal in the chapel was incredible.", options: ["Mr. O.", "Mr. Os", "Mr. O.'s"], correct: "Mr. O.'s", explanation: "Belonging to Mr. O. Add 's." },
+            { category: "Plural Possessive", text: "The _____ (Greeks) strategy in the Gaga Pit was unbeatable.", options: ["Greeks", "Greek's", "Greeks'"], correct: "Greeks'", explanation: "Multiple Greeks. Since it ends in S, just add an apostrophe." },
+            { category: "Plural Noun", text: "How many _____ (Belvita) did you eat during advisory?", options: ["Belvitas", "Belvita's", "Belvitas'"], correct: "Belvitas", explanation: "This is a simple plural. No possession, no apostrophe." },
+            { category: "Plural Possessive", text: "Both _____ (classes) papers were collected in Bell Hall.", options: ["class's", "classes", "classes'"], correct: "classes'", explanation: "Multiple classes. Plural is 'classes', so add ' at the end." },
+            { category: "Possessive vs Contraction", text: "The heron watched _____ (its) prey from the Gaga Pit fence.", options: ["it's", "its", "its'"], correct: "its", explanation: "'Its' is possessive. 'It's' means 'it is'." },
+            { category: "Plural Possessive (No S)", text: "The _____ (children) project on the Farmhouse was displayed in Gresh.", options: ["childrens", "children's", "childrens'"], correct: "children's", explanation: "'Children' is plural but doesn't end in S. Add 's." },
+            { category: "Contractions", text: "_____ (You are) definitely going to win the field day battle!", options: ["Your", "Yours", "You're"], correct: "You're", explanation: "Contraction for 'You are'." },
+            { category: "Plural Noun", text: "The _____ (Roman) gathered in Bell Hall for their morning meeting.", options: ["Roman", "Romans", "Roman's"], correct: "Romans", explanation: "Simple plural. No apostrophe needed." },
+            { category: "Singular Possessive", text: "The _____ (Gaga Pit) rules are posted near the entrance.", options: ["Gaga Pit", "Gaga Pits", "Gaga Pit's"], correct: "Gaga Pit's", explanation: "One pit's rules. Add 's." },
+            { category: "Plural Possessive", text: "The two _____ (advisories) meetings were held at the Farmhouse.", options: ["advisories", "advisory's", "advisories'"], correct: "advisories'", explanation: "Plural is 'advisories'. Add ' at the end." },
+            { category: "Contractions", text: "Ms. J. says _____ (it is) time to finish your English essay.", options: ["its", "it's", "its'"], correct: "it's", explanation: "Contraction for 'it is'." },
+            { category: "Singular Possessive", text: "I left my science folder in _____ (Gresh) main hallway.", options: ["Greshs", "Gresh's", "Greshs'"], correct: "Gresh's", explanation: "One building's hallway. Add 's." },
+            { category: "Plural Possessive", text: "The _____ (teachers) lounge was where they planned the field day.", options: ["teachers", "teacher's", "teachers'"], correct: "teachers'", explanation: "Belonging to multiple teachers. Add ' after S." },
+            { category: "Singular Possessive", text: "The _____ (chapel) roof was recently repaired by the crew.", options: ["chapel", "chapels", "chapel's"], correct: "chapel's", explanation: "One chapel's roof. Add 's." },
+            { category: "Contractions", text: "Mr. O. _____ (does not) want us to touch the music stands.", options: ["does not", "doesnt", "doesn't"], correct: "doesn't", explanation: "Contraction for 'does not'." },
+            { category: "Plural Noun", text: "We served forty _____ (chicken cordon bleu) at the Farmhouse lunch.", options: ["chicken cordon bleus", "chicken cordon bleu's", "chicken cordon bleues"], correct: "chicken cordon bleus", explanation: "Simple plural. No apostrophe." },
+            { category: "Singular Possessive", text: "The _____ (heron) nest is located near the Farmhouse roof.", options: ["heron", "herons", "heron's"], correct: "heron's", explanation: "One heron's nest. Add 's." },
+            { category: "Plural Noun", text: "We found ten _____ (Chipwich) in the Gresh freezer.", options: ["Chipwichs", "Chipwiches", "Chipwich's"], correct: "Chipwiches", explanation: "Simple plural. No apostrophe." }
+        ];
+
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userSelections = [];
+        let isAnswerChecked = false;
+        let selectedTeam = 'individual';
+        let studentName = '';
+        let missedIds = [];
+        let isMuted = true;
+        let audioCtx = null;
+
+        const heronQuotes = {
+            start: ["Ready for the Gauntlet?", "Observe closely, scholar.", "The heron finds its mark. Will you?"],
+            correct: ["Perfect flight! A point for your honor.", "Exactly. Sharp as a heron's beak.", "Victory! Your accuracy is soaring."],
+            incorrect: ["Even a heron misses its prey sometimes.", "Stay calm. Study the mark again.", "A missed opportunity. Learn from it."]
+        };
+
+        function setPlayMode(mode) {
+            const indBtn = document.getElementById('mode-ind-btn');
+            const teamBtn = document.getElementById('mode-team-btn');
+            const teamArea = document.getElementById('team-selection-area');
+            const indArea = document.getElementById('individual-start-area');
+            if (mode === 'individual') {
+                indBtn.className = "flex-1 py-4 px-6 rounded-2xl font-bold transition-all bg-white shadow-md text-[#800000]";
+                teamBtn.className = "flex-1 py-4 px-6 rounded-2xl font-bold transition-all text-slate-400";
+                teamArea.classList.add('hidden'); indArea.classList.remove('hidden');
+            } else {
+                teamBtn.className = "flex-1 py-4 px-6 rounded-2xl font-bold transition-all bg-white shadow-md text-[#800000]";
+                indBtn.className = "flex-1 py-4 px-6 rounded-2xl font-bold transition-all text-slate-400";
+                teamArea.classList.remove('hidden'); indArea.classList.add('hidden');
+            }
+        }
+
+        function toggleSound() {
+            isMuted = !isMuted;
+            document.getElementById('sound-text').innerText = isMuted ? "Muted" : "Playing";
+            document.getElementById('sound-icon-svg').innerText = isMuted ? "🔇" : "🔊";
+        }
+
+        function playSound(freq, type, duration) {
+            if (isMuted) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+                o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                g.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(); o.stop(audioCtx.currentTime + duration);
+            } catch(e) {}
+        }
+
+        function startGame(choice) {
+            studentName = document.getElementById('student-name-input').value.trim() || "Scholar";
+            selectedTeam = choice;
+            activeQuestions = MASTER_POOL.sort(() => 0.5 - Math.random()).slice(0, 12);
+            document.getElementById('body-tag').className = `min-h-screen flex flex-col transition-colors duration-700 theme-${choice}`;
+            document.getElementById('main-header').className = `p-4 shadow-2xl z-30 relative overflow-hidden accent-bg text-white`;
+            document.getElementById('header-user-info').innerText = `${studentName} • ${choice.toUpperCase()}`;
+            document.getElementById('header-user-info').classList.remove('hidden');
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            updateHeronMessage('start'); renderQuestion(); playSound(523, 'triangle', 0.2);
+        }
+
+        function updateHeronMessage(type) {
+            const msgs = heronQuotes[type];
+            const msg = msgs[Math.floor(Math.random() * msgs.length)];
+            document.getElementById('heron-message').innerText = `"${msg}"`;
+        }
+
+        function renderQuestion() {
+            if (!activeQuestions[currentQuestionIndex]) return;
+            const q = activeQuestions[currentQuestionIndex];
+            const interactionArea = document.getElementById('interaction-area');
+            const nextBtn = document.getElementById('next-btn');
+            isAnswerChecked = false;
+            interactionArea.innerHTML = '';
+            nextBtn.innerText = "Check Answer"; nextBtn.disabled = true;
+            nextBtn.className = "bg-slate-100 text-slate-300 font-black py-5 px-14 rounded-[2rem] cursor-not-allowed transition-all uppercase tracking-[0.2em] shadow-lg text-lg";
+            document.getElementById('feedback-area').classList.add('hidden');
+            document.getElementById('category-tag').innerText = q.category;
+            document.getElementById('question-text').innerText = q.text;
+            document.getElementById('question-count-header').innerText = `Quest: ${currentQuestionIndex + 1}/${activeQuestions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / activeQuestions.length) * 100}%`;
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-8 rounded-3xl border-2 border-slate-100 hover:border-slate-300 font-bold text-slate-700 bg-white transition-all shadow-md text-xl flex justify-between items-center group";
+                btn.innerHTML = `<span>${opt}</span> <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs font-black text-slate-300 uppercase tracking-widest">Select</span>`;
+                btn.onclick = () => {
+                    if (isAnswerChecked) return;
+                    document.querySelectorAll('#interaction-area button').forEach(b => b.className = "w-full text-left p-8 rounded-3xl border-2 border-slate-100 font-bold text-slate-700 bg-white transition-all shadow-md text-xl flex justify-between items-center group");
+                    btn.classList.add('accent-border', 'ring-8', 'scale-[1.01]', 'bg-slate-50');
+                    userSelections[currentQuestionIndex] = opt; nextBtn.disabled = false;
+                    nextBtn.className = "btn-hover accent-bg text-white font-black py-5 px-14 rounded-[2rem] transition uppercase tracking-[0.2em] shadow-2xl text-lg cursor-pointer";
+                    playSound(329, 'sine', 0.05);
+                };
+                interactionArea.appendChild(btn);
+            });
+        }
+
+        function handleNext() {
+            if (!activeQuestions[currentQuestionIndex]) return;
+            const q = activeQuestions[currentQuestionIndex];
+            const feedback = document.getElementById('feedback-area');
+            const nextBtn = document.getElementById('next-btn');
+            if (!isAnswerChecked) {
+                isAnswerChecked = true;
+                const isCorrect = userSelections[currentQuestionIndex] === q.correct;
+                if (isCorrect) { score++; updateHeronMessage('correct');
+                    feedback.className = "mt-10 p-8 rounded-[2rem] border-2 bg-emerald-50 border-emerald-200 text-emerald-800 flex items-start gap-5 fade-in shadow-xl bg-white";
+                    playSound(659, 'triangle', 0.3);
+                } else { updateHeronMessage('incorrect');
+                    feedback.className = "mt-10 p-8 rounded-[2rem] border-2 bg-rose-50 border-rose-200 text-rose-800 flex items-start gap-5 fade-in shadow-xl bg-white";
+                    missedIds.push(currentQuestionIndex); playSound(220, 'sawtooth', 0.2);
+                }
+                feedback.classList.remove('hidden');
+                feedback.innerHTML = `<div class="text-5xl">${isCorrect ? '🏛️' : '⚖️'}</div><div><div class="font-black uppercase text-[11px] mb-2 opacity-50">${isCorrect ? 'Honorable' : 'Correction Required'}</div><div class="text-lg font-bold">${q.explanation}</div></div>`;
+                nextBtn.innerText = "Proceed Journey";
+            } else {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < activeQuestions.length) renderQuestion(); else showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            const finalScoreEl = document.getElementById('final-score');
+            const finalPointsEl = document.getElementById('final-points');
+            finalScoreEl.innerText = `0/${activeQuestions.length}`; finalPointsEl.innerText = "0";
+            if (score > 0) {
+                let count = 0;
+                const interval = setInterval(() => {
+                    count++; finalScoreEl.innerText = `${count}/${activeQuestions.length}`;
+                    finalPointsEl.innerText = (count * 100).toLocaleString();
+                    if (count >= score) clearInterval(interval);
+                }, 80);
+            }
+            document.getElementById('team-shoutout').innerText = selectedTeam === 'individual' ? `${studentName}: Gauntlet Survived` : `For the glory of ${selectedTeam.toUpperCase()}!`;
+            if (selectedTeam === 'individual') document.getElementById('sidebar-leaderboard').classList.add('hidden');
+            if (missedIds.length > 0) {
+                document.getElementById('retry-missed-btn').classList.remove('hidden');
+                document.getElementById('retry-missed-btn').innerText = `Refine ${missedIds.length} Error${missedIds.length > 1 ? 's' : ''}`;
+            }
+            const cats = [...new Set(activeQuestions.map(q => q.category))];
+            const breakdown = document.getElementById('breakdown-list');
+            breakdown.innerHTML = '';
+            cats.forEach(c => {
+                const total = activeQuestions.filter(q => q.category === c).length;
+                const correct = activeQuestions.filter((q, i) => q.category === c && userSelections[i] === q.correct).length;
+                const p = Math.round((correct/total)*100);
+                const div = document.createElement('div');
+                div.className = "bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm mb-2";
+                div.innerHTML = `<div class="flex justify-between text-[11px] font-black uppercase mb-3 tracking-widest"><span>${c}</span><span>${p}%</span></div><div class="w-full h-2 bg-slate-100 rounded-full"><div class="h-full accent-bg rounded-full" style="width:${p}%"></div></div>`;
+                breakdown.appendChild(div);
+            });
+            const review = document.getElementById('answer-review-list'); review.innerHTML = '';
+            activeQuestions.forEach((q, i) => {
+                const isCorrect = userSelections[i] === q.correct;
+                const div = document.createElement('div');
+                div.className = `p-6 rounded-[2rem] border-2 transition-all ${isCorrect ? 'bg-emerald-50/30 border-emerald-100' : 'bg-rose-50/30 border-rose-100'}`;
+                div.innerHTML = `<div class="flex justify-between text-[11px] font-black mb-3 opacity-50 uppercase tracking-widest"><span>Quest ${i+1}</span><span>${isCorrect ? 'MASTERY' : 'INQUIRY'}</span></div><div class="font-bold text-slate-800 text-lg">${q.text.replace('_____', `<span class="${isCorrect ? 'text-emerald-700' : 'text-rose-700'} underline decoration-4">${userSelections[i] || '...'}</span>`)}</div><div class="text-xs italic mt-3 opacity-70">${q.explanation}</div>`;
+                review.appendChild(div);
+            });
+            playSound(880, 'sine', 0.5);
+            const gBase = 1245; const rBase = 1182;
+            const gScore = gBase + (selectedTeam === 'greek' ? score * 100 : 0);
+            const rScore = rBase + (selectedTeam === 'roman' ? score * 100 : 0);
+            document.getElementById('greek-leader-score').innerText = gScore.toLocaleString() + " pts";
+            document.getElementById('roman-leader-score').innerText = rScore.toLocaleString() + " pts";
+            const totalS = gScore + rScore;
+            document.getElementById('leader-bar-greek').style.width = (gScore/totalS * 100) + "%";
+            document.getElementById('leader-bar-roman').style.width = (rScore/totalS * 100) + "%";
+        }
+
+        function retryMissed() {
+            activeQuestions = activeQuestions.filter((q, i) => missedIds.includes(i));
+            currentQuestionIndex = 0; score = 0; userSelections = []; missedIds = [];
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            renderQuestion();
+        }
+    </script>
+</body>
+</html>
